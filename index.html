@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlameChat — Real-Time Messenger</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===================== FLOATING BG ORBS ===================== -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-red orb-1"></div>
+    <div class="orb orb-yellow orb-2"></div>
+    <div class="orb orb-red orb-3"></div>
+    <div class="orb orb-yellow orb-4"></div>
+    <div class="orb orb-red orb-5"></div>
+  </div>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="login-screen" class="screen active">
+    <div class="login-card glass">
+      <div class="login-logo">
+        <span class="logo-icon">🔥</span>
+        <span class="logo-text">Chat</span>
+      </div>
+      <p class="login-tagline">Connect. Ignite. Converse.</p>
+
+      <div class="input-group">
+        <label for="username-input">Your Name</label>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Enter your name..."
+          maxlength="24"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="room-input">Room (optional)</label>
+        <input
+          id="room-input"
+          type="text"
+          placeholder="general"
+          maxlength="24"
+          autocomplete="off"
+        />
+      </div>
+
+      <button id="join-btn" class="btn-primary">
+        <span class="btn-text">Join Chat</span>
+        <span class="btn-icon">→</span>
+      </button>
+
+      <p class="login-note">No account needed. Just your name.</p>
+    </div>
+  </div>
+
+  <!-- ===================== CHAT SCREEN ===================== -->
+  <div id="chat-screen" class="screen">
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar glass">
+
+      <!-- Profile -->
+      <div class="sidebar-profile">
+        <div class="avatar avatar-self" id="self-avatar">?</div>
+        <div class="profile-info">
+          <span class="profile-name" id="self-name">You</span>
+          <span class="profile-status online">● Online</span>
+        </div>
+        <button class="icon-btn" id="sidebar-toggle-btn" title="Close sidebar" aria-label="Toggle sidebar">☰</button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <input id="user-search" type="text" placeholder="🔍  Search users..." />
+      </div>
+
+      <!-- Rooms -->
+      <div class="section-label">ROOMS</div>
+      <ul class="room-list" id="room-list">
+        <li class="room-item active" data-room="general">
+          <span class="room-hash">#</span> general
+          <span class="badge" id="badge-general" style="display:none">0</span>
+        </li>
+        <li class="room-item" data-room="random">
+          <span class="room-hash">#</span> random
+          <span class="badge" id="badge-random" style="display:none">0</span>
+        </li>
+        <li class="room-item" data-room="dev">
+          <span class="room-hash">#</span> dev
+          <span class="badge" id="badge-dev" style="display:none">0</span>
+        </li>
+      </ul>
+
+      <!-- Online Users -->
+      <div class="section-label">ONLINE — <span id="online-count">0</span></div>
+      <ul class="user-list" id="user-list"></ul>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="chat-main">
+
+      <!-- Top Bar -->
+      <header class="chat-header glass">
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open sidebar">☰</button>
+        <div class="chat-header-info">
+          <span class="chat-room-name" id="chat-room-name"># general</span>
+          <span class="chat-room-desc" id="chat-room-desc">Welcome to FlameChat</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="notif-btn" title="Notifications" aria-label="Notifications">🔔</button>
+          <button class="icon-btn" id="leave-btn" title="Leave chat" aria-label="Leave">✕</button>
+        </div>
+      </header>
+
+      <!-- Notification Popup -->
+      <div class="notif-popup glass" id="notif-popup" aria-live="polite"></div>
+
+      <!-- Messages -->
+      <section class="messages-area" id="messages-area" role="log" aria-label="Chat messages">
+        <div class="day-divider"><span>Today</span></div>
+      </section>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator" id="typing-indicator" aria-live="polite">
+        <span class="typing-dots"><i></i><i></i><i></i></span>
+        <span id="typing-text"></span>
+      </div>
+
+      <!-- Input -->
+      <footer class="message-input-bar glass">
+        <div class="emoji-picker-wrap" id="emoji-picker-wrap">
+          <div class="emoji-grid" id="emoji-grid"></div>
+        </div>
+        <button class="icon-btn emoji-btn" id="emoji-btn" title="Emoji" aria-label="Emoji picker">😊</button>
+        <input
+          id="msg-input"
+          type="text"
+          placeholder="Message #general..."
+          autocomplete="off"
+          maxlength="500"
+        />
+        <button class="send-btn" id="send-btn" title="Send" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
